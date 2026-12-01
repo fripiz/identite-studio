@@ -52,6 +52,9 @@ module.exports = async function handler(req, res) {
 
   // Champ piège rempli par les robots : on fait semblant d'accepter
   if (str(body.website, 200)) return send(res, 200, { ok: true });
+  // Rempli en moins de 3 secondes (ou sans JavaScript) : robot, on fait semblant d'accepter
+  const elapsed = Number(body.elapsedMs);
+  if (!Number.isFinite(elapsed) || elapsed < 3000) return send(res, 200, { ok: true });
 
   const name = str(body.name, 120);
   const email = str(body.email, 320).toLowerCase();

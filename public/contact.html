@@ -125,6 +125,8 @@
   if (!form) return;
   var status = document.getElementById('formStatus');
   var button = form.querySelector('button[type="submit"]');
+  // Anti-robots : temps passé sur le formulaire (un humain met plusieurs secondes)
+  var openedAt = Date.now();
   function show(msg, ok) { status.textContent = msg; status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error'); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -132,6 +134,7 @@
     ['name', 'email', 'phone', 'subject', 'message', 'website'].forEach(function (k) {
       data[k] = (form.elements[k].value || '').trim();
     });
+    data.elapsedMs = Date.now() - openedAt;
     if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || data.message.length < 2) {
       show('Merci d\'indiquer votre nom, un email valide et votre message.', false);
       return;
@@ -140,7 +143,7 @@
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
       .then(function (res) {
-        if (res.ok) { form.reset(); show('Merci, votre message est bien envoyé. On vous répond rapidement.', true); }
+        if (res.ok) { form.reset(); openedAt = Date.now(); show('Merci, votre message est bien envoyé. On vous répond rapidement.', true); }
         else show(res.error || 'Le message n\'a pas pu être envoyé. Écrivez-nous par email ou WhatsApp.', false);
       })
       .catch(function () { show('Connexion impossible. Réessayez, ou écrivez-nous par email ou WhatsApp.', false); })
