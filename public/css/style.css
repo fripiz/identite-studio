@@ -341,7 +341,9 @@ p { margin: 0; }
 /* Bandeau des plateformes : sobre, sur le fond de la page */
 .tech-band { padding: clamp(28px, 4vw, 44px) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); text-align: center; }
 .tech-band h2 { margin: 0 0 12px; }
-.tech-line { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(16px, .6vw + 13px, 20px); line-height: 1.7; }
+.tech-line { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; font-family: var(--body); font-weight: 600; font-size: clamp(14px, .3vw + 13px, 16px); }
+.tech-line li { white-space: nowrap; }
+.tech-line li + li::before { content: "—"; margin: 0 14px; color: var(--line); font-weight: 400; }
 .tech-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
 /* Contact simplifié : boutons en haut, formulaire dessous */
