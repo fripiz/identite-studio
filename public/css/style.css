@@ -377,3 +377,6 @@ p { margin: 0; }
 
 .hero-visual .alcool { max-width: 58%; }
 @media (max-width: 900px) { .hero-visual .alcool { max-width: 48%; } }
+
+/* Étiquette au-dessus des captures de site */
+.viz-label { margin: 0 0 10px; font-size: 13px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
