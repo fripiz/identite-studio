@@ -241,3 +241,19 @@ p { margin: 0; }
   .btn:hover { transform: none; }
   .scroll-cue { animation: none; }
 }
+
+/* Page Services : cinq blocs + encart prix */
+.offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.offer { padding: clamp(24px, 3vw, 32px); border-radius: var(--radius); background: #fff; border: 2px solid var(--ink); display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
+.offer h3 { margin: 12px 0 8px; }
+.offer .muted { color: var(--muted); }
+.offer .checks { margin-top: 18px; }
+.offer--dark { background: var(--ink); color: #fff; }
+.offer--dark .muted { color: var(--dark-muted); margin-bottom: 24px; }
+
+/* Bandeau des plateformes (texte, sans logos) */
+.tech-band { padding: clamp(32px, 5vw, 56px) 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--abricot); }
+.tech-band h2 { margin: 0 0 18px; }
+.tech-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.tech-list li { font-family: var(--display); font-weight: 800; font-size: clamp(17px, .6vw + 14px, 21px); padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bg); }
+.tech-band .note { margin-top: 16px; font-size: 13px; }
