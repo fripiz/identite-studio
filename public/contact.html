@@ -39,41 +39,33 @@
 <main id="contenu">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="rule contact-grid" style="padding-top:clamp(28px,4vw,48px)">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h1 class="h-page">Parlons de votre commerce.</h1>
-        <p class="lede" style="margin-top:24px">Premier rendez-vous gratuit, chez vous ou à distance. Vous recevez ensuite un devis détaillé, sans engagement.</p>
-        <div class="channels">
-          <a class="channel channel--orange" href="https://wa.me/33679494993" target="_blank" rel="noopener"><strong>WhatsApp · 06 79 49 49 93</strong><span>La réponse la plus rapide</span></a>
-          <a class="channel" href="tel:+33679494993"><strong>Appeler · 06 79 49 49 93</strong><span>Si vous préférez le téléphone</span></a>
-          <a class="channel" href="mailto:contactidentitestudio@gmail.com"><strong>contactidentitestudio@gmail.com</strong><span>Pour les demandes détaillées</span></a>
-        </div>
-        <dl class="contact-facts">
-          <dt>Réponse</dt><dd>En général sous 24 h, du lundi au vendredi.</dd>
-          <dt>Sur place</dt><dd>Carbonne, Muret, Toulouse et alentours, dans toute la Haute-Garonne ; en Occitanie sur rendez-vous.</dd>
-          <dt>À distance</dt><dd>Partout ailleurs en France : échanges en visio et par téléphone.</dd>
-        </dl>
+  <div class="wrap contact-simple">
+    <div class="rule" style="padding-top:clamp(28px,4vw,48px)">
+      <p class="eyebrow">Contact</p>
+      <h1 class="h-section">Parlons de votre commerce.</h1>
+      <p class="lede" style="margin-top:12px">Premier rendez-vous et devis gratuits.</p>
+      <div class="contact-quick">
+        <a class="btn btn--orange" href="https://wa.me/33679494993" target="_blank" rel="noopener">WhatsApp · 06 79 49 49 93</a>
+        <a class="btn btn--line" href="mailto:contactidentitestudio@gmail.com">contactidentitestudio@gmail.com</a>
       </div>
-      <div>
-        <h2 class="h-card" style="margin-bottom:20px">Ou écrivez-nous ici</h2>
-        <form class="form" id="contactForm" novalidate>
+    </div>
+    <div class="contact-form">
+      <h2 class="h-card">Ou par message</h2>
+      <form class="form" id="contactForm" novalidate>
           <div class="form-row">
             <label>Nom *<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
             <label>Email *<input type="email" name="email" autocomplete="email" required maxlength="320"></label>
           </div>
           <div class="form-row">
             <label><span>Téléphone <span class="opt">(facultatif)</span></span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
-            <label><span>Votre activité <span class="opt">(facultatif)</span></span><input type="text" name="subject" placeholder="Ex. boulangerie à Muret" maxlength="150"></label>
+            <label><span>Activité <span class="opt">(facultatif)</span></span><input type="text" name="subject" placeholder="Ex. boulangerie à Muret" maxlength="150"></label>
           </div>
-          <label>Votre message *<textarea name="message" rows="6" required maxlength="5000" placeholder="Parlez-nous de votre commerce et de ce dont vous avez besoin."></textarea></label>
+          <label>Votre message *<textarea name="message" rows="6" required maxlength="5000" placeholder="Votre commerce et votre besoin."></textarea></label>
           <div class="form-hp" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite.html">En savoir plus</a></p>
-          <button type="submit" class="btn btn--orange">Envoyer le message</button>
+          <p class="small">Uniquement pour vous répondre. <a href="/confidentialite.html">Confidentialité</a></p>
+          <button type="submit" class="btn btn--orange">Envoyer</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
-      </div>
     </div>
   </div>
 </section>
