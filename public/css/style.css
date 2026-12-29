@@ -1,6 +1,6 @@
 /* Identité Studio — charte « L'enseigne » : orange pour l'action, abricot pour les surfaces */
 @font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
   --bg: #F3F3F0;
@@ -14,7 +14,7 @@
   --radius: 18px;
   --wrap: 1240px;
   --display: "Archivo", "Arial Narrow", Arial, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,7 +37,7 @@ p { margin: 0; }
 .eyebrow { font-weight: 600; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; }
 .eyebrow--orange { color: var(--orange-text); }
 .eyebrow--abricot { color: var(--abricot); }
-.h-hero { font-family: var(--display); font-weight: 900; font-size: min(56px, calc((min(100vw, 1240px) - 56px) / 15)); line-height: 1.08; text-wrap: balance; letter-spacing: -.02em; margin: 0; }
+.h-hero { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 3.4vw + 18px, 62px); line-height: 1.08; text-wrap: balance; letter-spacing: -.02em; margin: 0; }
 .hero h1.eyebrow { font-family: var(--body); font-size: 13px; font-weight: 600; line-height: 1.4; }
 .h-page { font-weight: 900; font-size: clamp(26px, 2.4vw + 16px, 52px); line-height: 1.02; letter-spacing: -.025em; max-width: 860px; }
 .h-section { font-weight: 900; font-size: clamp(26px, 2.4vw + 14px, 44px); line-height: 1.08; letter-spacing: -.02em; }
@@ -257,3 +257,46 @@ p { margin: 0; }
 .tech-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .tech-list li { font-family: var(--display); font-weight: 800; font-size: clamp(17px, .6vw + 14px, 21px); padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bg); }
 .tech-band .note { margin-top: 16px; font-size: 13px; }
+
+/* Accueil : premier écran en deux colonnes, texte + visuel */
+.hero--home { padding: clamp(32px, 6vw, 88px) 0 clamp(48px, 7vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero--home .eyebrow { margin-bottom: clamp(18px, 2.2vw, 28px); }
+.hero-visual { position: relative; padding: 28px 0 28px 0; }
+.hv-site { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 10px 10px 0 var(--ink); }
+.hv-site img { display: block; width: 100%; height: auto; }
+.hv-phone { position: absolute; right: 5%; top: 0; width: 36%; min-width: 140px; background: var(--ink); border-radius: 26px; padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 10px; transform: rotate(4deg); }
+.hv-notch { width: 34%; height: 8px; margin: 2px auto 2px; border-radius: 99px; background: #2b2b2b; }
+.hv-card { background: var(--orange); color: var(--ink); border-radius: 16px; padding: 14px 12px; }
+.hv-shop { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.hv-title { margin: 4px 0 10px; font-family: var(--display); font-weight: 900; font-size: 16px; line-height: 1.1; }
+.hv-stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hv-stamps i { aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.hv-stamps i.off { background: transparent; border: 2px dashed var(--ink); }
+.hv-reward { margin: 10px 0 0; font-size: 11px; font-weight: 600; }
+.hv-wallet { margin: 4px 0 0; text-align: center; font-size: 11px; font-weight: 600; color: #fff; border: 1.5px solid #fff; border-radius: 99px; padding: 6px 8px; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 520px; margin-top: 12px; padding: 36px 0 24px; }
+  .hv-phone { width: 40%; top: 0; }
+}
+.price--text { font-size: clamp(20px, .8vw + 16px, 24px); }
+.price--text small a { color: inherit; }
+
+/* Réalisations : visuel Ogrossomodo et identités */
+.screen--ogro { display: grid; place-items: center; background: #fbf5ea; border: 2px solid var(--ink); border-radius: 16px; padding: clamp(28px, 5vw, 56px); }
+.ogro-badge { width: min(240px, 60%); height: auto; }
+.id-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.id-card { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.id-art { display: grid; place-items: center; aspect-ratio: 4 / 3; border-bottom: 2px solid var(--ink); }
+.id-art svg { width: 38%; height: auto; }
+.id-card figcaption { padding: 18px 20px 22px; display: grid; gap: 4px; }
+.id-card figcaption span { color: var(--muted); font-size: 15px; }
+
+/* Contact : délais et zone */
+.contact-facts { margin: 24px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px; }
+.contact-facts dt { font-weight: 700; }
+.contact-facts dd { margin: 0; color: var(--muted); }
+
+/* FAQ : question ouverte par défaut lisible */
+.faq details[open] > summary { color: var(--orange-text); }

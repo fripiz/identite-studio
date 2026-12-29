@@ -62,7 +62,9 @@ const server = http.createServer((req, res) => {
   // /contact -> /contact.html
   if (!path.extname(filePath) && isFile(filePath + '.html')) return send(res, filePath + '.html');
 
-  // Vraie erreur 404 (avant : la page d'accueil était renvoyée pour toute adresse inconnue)
+  // Vraie erreur 404, avec la page aux couleurs du site
+  const notFound = path.join(PUBLIC_DIR, '404.html');
+  if (isFile(notFound)) return send(res, notFound, 404);
   res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Page introuvable — Identité Studio</title></head><body style="font-family:system-ui,sans-serif;text-align:center;padding:80px 20px"><h1>Page introuvable</h1><p><a href="/">Retour à l\'accueil</a></p></body></html>');
 });
